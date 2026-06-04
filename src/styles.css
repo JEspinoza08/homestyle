@@ -1,0 +1,164 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * HOME STYLE — Luxury Furniture Design System
+ * Palette: warm cream, soft beige, dark charcoal, warm gold accents
+ * Typography: Playfair Display (headings) + Inter (body)
+ */
+
+@font-face { font-display: swap; }
+
+@theme inline {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --color-wood: var(--wood);
+  --color-charcoal: var(--charcoal);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-soft: 0 4px 24px -8px oklch(0.2 0.02 60 / 0.12);
+  --shadow-luxe: 0 24px 60px -20px oklch(0.2 0.02 60 / 0.25);
+  --shadow-gold: 0 10px 40px -10px oklch(0.7 0.13 70 / 0.35);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette derived from logo */
+  --background: oklch(0.975 0.012 75);          /* warm cream */
+  --foreground: oklch(0.20 0.012 60);           /* deep charcoal */
+
+  --card: oklch(0.99 0.008 80);
+  --card-foreground: oklch(0.20 0.012 60);
+  --popover: oklch(0.99 0.008 80);
+  --popover-foreground: oklch(0.20 0.012 60);
+
+  --primary: oklch(0.20 0.012 60);              /* charcoal */
+  --primary-foreground: oklch(0.975 0.012 75);
+
+  --secondary: oklch(0.93 0.018 75);            /* soft beige */
+  --secondary-foreground: oklch(0.20 0.012 60);
+
+  --muted: oklch(0.94 0.015 75);
+  --muted-foreground: oklch(0.45 0.018 65);
+
+  --accent: oklch(0.72 0.115 65);               /* warm gold from logo */
+  --accent-foreground: oklch(0.18 0.012 60);
+
+  --gold: oklch(0.72 0.115 65);
+  --gold-soft: oklch(0.85 0.06 75);
+  --cream: oklch(0.975 0.012 75);
+  --beige: oklch(0.91 0.025 75);
+  --wood: oklch(0.55 0.08 55);
+  --charcoal: oklch(0.18 0.012 60);
+
+  --destructive: oklch(0.55 0.20 28);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.86 0.018 75);
+  --input: oklch(0.88 0.018 75);
+  --ring: oklch(0.72 0.115 65);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility container-luxe {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2.5rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-gold);
+  &:hover { transform: translateY(-2px); filter: brightness(1.05); }
+}
+
+@utility btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: transparent;
+  color: currentColor;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  &:hover { background-color: currentColor; color: var(--color-background); }
+}
